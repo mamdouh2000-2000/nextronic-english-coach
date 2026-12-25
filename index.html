@@ -1360,5 +1360,51 @@
   }
   refreshAudioDevices();
 </script>
+
+<script>
+(function(){
+  if (!window.location.hostname.endsWith("github.io")) return;
+  async function loadStaticReports() {
+    try {
+      const r = await fetch("./snapshot.json?t=" + Date.now(), {cache:"no-store"});
+      if (!r.ok) return;
+      const snap = await r.json();
+      const files = Array.isArray(snap.reports) ? snap.reports : [];
+      const pngs = files.filter(f => /\.(png|jpg|jpeg|svg)$/i.test(f));
+
+      // لو في حاوية معرض الصور فاضية، اعرض صور الـ reports مباشرة
+      const gallery = [...document.querySelectorAll("div, section")].find(el =>
+        (el.textContent || "").includes("No PNG graphs yet")
+      );
+      if (gallery && pngs.length) {
+        const wrap = document.createElement("div");
+        wrap.style.cssText = "display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-top:12px;";
+        pngs.forEach(p => {
+          const card = document.createElement("div");
+          card.style.cssText = "background:#0f172a;border:1px solid #1e293b;border-radius:10px;padding:8px;";
+          const img = document.createElement("img");
+          img.src = "./" + p.replace(/^\.?\//, "");
+          img.style.cssText = "width:100%;border-radius:6px;display:block;";
+          const cap = document.createElement("div");
+          cap.textContent = p.split("/").pop();
+          cap.style.cssText = "font-size:12px;color:#94a3b8;margin-top:6px;word-break:break-all;";
+          card.append(img, cap);
+          wrap.append(card);
+        });
+        gallery.innerHTML = "";
+        gallery.append(wrap);
+      }
+
+      // تعبئة metrics لو موجودة في snapshot.json
+      const m = snap.metrics || (snap.state && snap.state.metrics) || null;
+      if (m && typeof applyDashData === "function") {
+        try { applyDashData(m); } catch(e){}
+      }
+    } catch(e){}
+  }
+  window.addEventListener("load", () => { setTimeout(loadStaticReports, 400); setTimeout(loadStaticReports, 1800); });
+})();
+</script>
+
 </body>
 </html>
