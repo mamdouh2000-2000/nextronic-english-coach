@@ -1226,7 +1226,7 @@
     clearTimeout(retryTimer);
     if (ws) { try { ws.close(); } catch (e) {} }
     if (window.location.hostname.endsWith("github.io")) return;
-    if (window.location.protocol === "https:") {
+    if (window.location.protocol === "https:" && !window.location.hostname.endsWith("github.io")) {
       setPill("wsPill", "ok", "Cloud Live (HTTPS)");
       if (!window._cloudPollTimer) {
         window._cloudPollOnce = () => fetch(apiBase() + "/api/state", { cache: "no-store" }).then(r => r.json()).then(p => {
