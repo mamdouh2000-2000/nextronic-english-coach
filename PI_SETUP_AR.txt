@@ -1,0 +1,61 @@
+NEXTRONIC ENGLISH COACH — RASPBERRY PI DEPLOYMENT
+==================================================
+
+This package contains the project files and its saved SQLite/log data.
+The old .venv was intentionally excluded. Create a fresh environment on EACH
+Raspberry Pi; virtual environments should not be copied between boards.
+
+Tested source environment represented by the supplied archive:
+- Raspberry Pi OS 13 (Trixie)
+- Python 3.13.5, 32-bit ARM (armhf / ARMv7)
+- google-genai 2.31.0, sounddevice 0.5.6
+
+INSTALL ON RASPBERRY PI OS (first target: Zero 2 W)
+-------------------------------------------------
+1. Extract this project directory under /home/admin so the folder is:
+   /home/admin/nextronic-english-coach
+
+2. In a terminal:
+   cd ~/nextronic-english-coach
+   sudo apt update
+   sudo apt install -y python3 python3-venv python3-dev i2c-tools bluez rfkill libopenblas0-pthread libportaudio2 pipewire-audio pipewire-pulse wireplumber pulseaudio-utils
+   sudo raspi-config nonint do_i2c 0
+
+3. Create a fresh venv and install pinned Python packages:
+   python3 -m venv .venv
+   source .venv/bin/activate
+   python -m pip install --upgrade pip
+   python -m pip install --no-cache-dir --extra-index-url https://www.piwheels.org/simple -r requirements-pi.txt
+
+4. Restore/configure GEMINI_API_KEY as an environment variable. Do not put the
+   key in this archive or share it in chat. Check without displaying it:
+   test -n "$GEMINI_API_KEY" && echo GEMINI_KEY_OK || echo GEMINI_KEY_MISSING
+
+5. Use the beta API version for this Live model / SDK path:
+   export GOOGLE_GENAI_API_VERSION=v1beta
+
+6. Check Python dependencies:
+   python -c "import numpy, sounddevice, smbus2; from google import genai; print('PYTHON LIBRARIES OK')"
+
+7. Test the sensors without connecting to Gemini:
+   python nextronic_hand_coach_final.py --sensor-test
+   Press Ctrl+C to stop the sensor test.
+
+8. Start the complete assistant:
+   python nextronic_hand_coach_final.py
+
+IMPORTANT
+---------
+- Main full application: nextronic_hand_coach_final.py
+- Sensor-only diagnostic: python nextronic_hand_coach_final.py --sensor-test
+- Disable sensors for an audio-only run: python nextronic_hand_coach_final.py --no-sensors
+- The script reads GEMINI_API_KEY from the process environment. It does not
+  automatically read a .env file. Preserve your existing ~/.bashrc or other
+  shell configuration where the key may already be set.
+- The archive has no .env file and contains no API key.
+- This requirements file targets the 32-bit Zero 2 W / ARMv7 setup. The older
+  Raspberry Pi Zero W (ARMv6) needs a separate compatibility check; do not
+  assume the same binary wheels will install there unchanged.
+- The archive includes the existing learning database, hand-motion database,
+  sensor logs, recordings, tests, and older code backups. Keep the old project
+  folder as a backup until the new deployment is verified.

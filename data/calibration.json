@@ -1,0 +1,16 @@
+{
+  "updated_at": "2026-12-22T14:46:39",
+  "normal_windows": 244,
+  "gyro_rms_base": 0.391,
+  "gyro_rms_std": 0.3521,
+  "gyro_hp_base": 0.2627,
+  "dyn_accel_base": 0.00691,
+  "dyn_accel_std": 0.00335,
+  "bpm_base": 75.0,
+  "spo2_base": 98.0,
+  "voice_db_base": -18.0,
+  "pitch_hz_base": 155.0,
+  "pitch_cv_base": 0.1,
+  "max30100_ir_threshold": 26255,
+  "max30100_red_threshold": 8492
+}

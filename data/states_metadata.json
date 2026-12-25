@@ -1,0 +1,426 @@
+{
+  "0": {
+    "state_id": 0,
+    "state_name": "CALM_STEADY",
+    "binary_label": 0,
+    "alert_level": 0,
+    "voice_tone": "calm",
+    "gyro_rms_range": [
+      0.1,
+      2.4
+    ],
+    "gyro_hp_rms_range": [
+      0.08,
+      1.45
+    ],
+    "dyn_accel_range": [
+      0.002,
+      0.028
+    ],
+    "dominant_freq_range": [
+      0.2,
+      6.0
+    ],
+    "gesture_ratio_range": [
+      0.1,
+      0.48
+    ],
+    "tremor_ratio_range": [
+      0.1,
+      0.48
+    ],
+    "bpm_range": [
+      60.0,
+      90.0
+    ],
+    "spo2_range": [
+      96.0,
+      99.8
+    ],
+    "voice_db_range": [
+      -24.0,
+      -11.0
+    ],
+    "pitch_hz_range": [
+      110.0,
+      225.0
+    ],
+    "pitch_cv_range": [
+      0.04,
+      0.15
+    ],
+    "display_name": "Calm & Steady",
+    "advice": "Composed posture, steady vocal tone, and relaxed pulse. Keep speaking naturally."
+  },
+  "1": {
+    "state_id": 1,
+    "state_name": "EXPRESSIVE_GESTURE",
+    "binary_label": 0,
+    "alert_level": 0,
+    "voice_tone": "calm",
+    "gyro_rms_range": [
+      8.0,
+      38.0
+    ],
+    "gyro_hp_rms_range": [
+      1.0,
+      5.4
+    ],
+    "dyn_accel_range": [
+      0.06,
+      0.24
+    ],
+    "dominant_freq_range": [
+      0.4,
+      2.45
+    ],
+    "gesture_ratio_range": [
+      0.52,
+      0.94
+    ],
+    "tremor_ratio_range": [
+      0.04,
+      0.28
+    ],
+    "bpm_range": [
+      64.0,
+      96.0
+    ],
+    "spo2_range": [
+      95.8,
+      99.8
+    ],
+    "voice_db_range": [
+      -22.0,
+      -9.5
+    ],
+    "pitch_hz_range": [
+      120.0,
+      250.0
+    ],
+    "pitch_cv_range": [
+      0.07,
+      0.18
+    ],
+    "display_name": "Expressive Gesture",
+    "advice": "Great deliberate presentation gestures (0.4-2.5 Hz) paired with clear vocal projection!"
+  },
+  "2": {
+    "state_id": 2,
+    "state_name": "ORDINARY_MOVEMENT",
+    "binary_label": 1,
+    "alert_level": 1,
+    "voice_tone": "advisory",
+    "gyro_rms_range": [
+      28.0,
+      82.0
+    ],
+    "gyro_hp_rms_range": [
+      3.0,
+      10.5
+    ],
+    "dyn_accel_range": [
+      0.14,
+      0.44
+    ],
+    "dominant_freq_range": [
+      0.8,
+      2.95
+    ],
+    "gesture_ratio_range": [
+      0.28,
+      0.62
+    ],
+    "tremor_ratio_range": [
+      0.08,
+      0.3
+    ],
+    "bpm_range": [
+      70.0,
+      104.0
+    ],
+    "spo2_range": [
+      95.0,
+      99.5
+    ],
+    "voice_db_range": [
+      -28.0,
+      -12.0
+    ],
+    "pitch_hz_range": [
+      115.0,
+      240.0
+    ],
+    "pitch_cv_range": [
+      0.08,
+      0.22
+    ],
+    "display_name": "Large Arm Movement",
+    "advice": "Frequent wide movement (e.g., adjusting notes/posture). Keep hands centered in the presentation frame."
+  },
+  "3": {
+    "state_id": 3,
+    "state_name": "SOFT_HESITANT_VOICE",
+    "binary_label": 1,
+    "alert_level": 1,
+    "voice_tone": "advisory",
+    "gyro_rms_range": [
+      0.15,
+      5.5
+    ],
+    "gyro_hp_rms_range": [
+      0.1,
+      2.2
+    ],
+    "dyn_accel_range": [
+      0.003,
+      0.045
+    ],
+    "dominant_freq_range": [
+      0.3,
+      4.5
+    ],
+    "gesture_ratio_range": [
+      0.1,
+      0.45
+    ],
+    "tremor_ratio_range": [
+      0.1,
+      0.45
+    ],
+    "bpm_range": [
+      72.0,
+      102.0
+    ],
+    "spo2_range": [
+      95.2,
+      99.6
+    ],
+    "voice_db_range": [
+      -48.0,
+      -29.0
+    ],
+    "pitch_hz_range": [
+      95.0,
+      270.0
+    ],
+    "pitch_cv_range": [
+      0.2,
+      0.42
+    ],
+    "display_name": "Soft / Hesitant Voice",
+    "advice": "Voice volume dropped or pitch fluctuated. Pause briefly, project to the back row, and slow your pace."
+  },
+  "4": {
+    "state_id": 4,
+    "state_name": "ELEVATED_PULSE",
+    "binary_label": 1,
+    "alert_level": 1,
+    "voice_tone": "advisory",
+    "gyro_rms_range": [
+      0.4,
+      10.5
+    ],
+    "gyro_hp_rms_range": [
+      0.25,
+      3.8
+    ],
+    "dyn_accel_range": [
+      0.005,
+      0.075
+    ],
+    "dominant_freq_range": [
+      0.5,
+      4.2
+    ],
+    "gesture_ratio_range": [
+      0.15,
+      0.55
+    ],
+    "tremor_ratio_range": [
+      0.1,
+      0.4
+    ],
+    "bpm_range": [
+      106.0,
+      136.0
+    ],
+    "spo2_range": [
+      94.0,
+      99.2
+    ],
+    "voice_db_range": [
+      -29.0,
+      -13.0
+    ],
+    "pitch_hz_range": [
+      135.0,
+      275.0
+    ],
+    "pitch_cv_range": [
+      0.13,
+      0.28
+    ],
+    "display_name": "Elevated Heart Rate",
+    "advice": "Experimental optical pulse is elevated while hands stay mostly calm. Take a slow 4-second inhale and exhale."
+  },
+  "5": {
+    "state_id": 5,
+    "state_name": "MICRO_TREMOR_MILD",
+    "binary_label": 1,
+    "alert_level": 1,
+    "voice_tone": "advisory",
+    "gyro_rms_range": [
+      4.5,
+      16.5
+    ],
+    "gyro_hp_rms_range": [
+      3.1,
+      10.5
+    ],
+    "dyn_accel_range": [
+      0.026,
+      0.115
+    ],
+    "dominant_freq_range": [
+      3.0,
+      8.8
+    ],
+    "gesture_ratio_range": [
+      0.1,
+      0.38
+    ],
+    "tremor_ratio_range": [
+      0.42,
+      0.78
+    ],
+    "bpm_range": [
+      76.0,
+      112.0
+    ],
+    "spo2_range": [
+      94.8,
+      99.5
+    ],
+    "voice_db_range": [
+      -32.0,
+      -15.0
+    ],
+    "pitch_hz_range": [
+      125.0,
+      260.0
+    ],
+    "pitch_cv_range": [
+      0.11,
+      0.26
+    ],
+    "display_name": "Mild Repetitive Motion",
+    "advice": "Subtle 3-9 Hz repetitive wrist motion detected. Loosen your grip and rest your wrist neutrally."
+  },
+  "6": {
+    "state_id": 6,
+    "state_name": "RAPID_SHAKE_TENSION",
+    "binary_label": 1,
+    "alert_level": 2,
+    "voice_tone": "urgent",
+    "gyro_rms_range": [
+      16.0,
+      52.0
+    ],
+    "gyro_hp_rms_range": [
+      11.0,
+      34.0
+    ],
+    "dyn_accel_range": [
+      0.1,
+      0.38
+    ],
+    "dominant_freq_range": [
+      3.8,
+      11.5
+    ],
+    "gesture_ratio_range": [
+      0.04,
+      0.26
+    ],
+    "tremor_ratio_range": [
+      0.56,
+      0.94
+    ],
+    "bpm_range": [
+      98.0,
+      138.0
+    ],
+    "spo2_range": [
+      93.0,
+      99.0
+    ],
+    "voice_db_range": [
+      -36.0,
+      -17.0
+    ],
+    "pitch_hz_range": [
+      145.0,
+      300.0
+    ],
+    "pitch_cv_range": [
+      0.19,
+      0.38
+    ],
+    "display_name": "Rapid Hand Shaking",
+    "advice": "Sustained rapid oscillation (3.8-11.5 Hz) with raised pulse. Pause, lower your shoulders, and reset your stance."
+  },
+  "7": {
+    "state_id": 7,
+    "state_name": "CRITICAL_OVERLOAD",
+    "binary_label": 1,
+    "alert_level": 2,
+    "voice_tone": "urgent",
+    "gyro_rms_range": [
+      36.0,
+      105.0
+    ],
+    "gyro_hp_rms_range": [
+      26.0,
+      68.0
+    ],
+    "dyn_accel_range": [
+      0.26,
+      0.72
+    ],
+    "dominant_freq_range": [
+      4.2,
+      12.2
+    ],
+    "gesture_ratio_range": [
+      0.02,
+      0.2
+    ],
+    "tremor_ratio_range": [
+      0.64,
+      0.97
+    ],
+    "bpm_range": [
+      128.0,
+      172.0
+    ],
+    "spo2_range": [
+      89.5,
+      97.5
+    ],
+    "voice_db_range": [
+      -48.0,
+      -24.0
+    ],
+    "pitch_hz_range": [
+      165.0,
+      330.0
+    ],
+    "pitch_cv_range": [
+      0.28,
+      0.52
+    ],
+    "display_name": "High Stress Overload",
+    "advice": "Severe combined spike (rapid shake + high pulse + strained voice). Stop briefly, breathe deeply, and drink water."
+  }
+}

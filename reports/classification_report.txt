@@ -1,0 +1,84 @@
+=== NEXTRONIC 8-STATE PRESENTATION & BIOMETRIC MODEL REPORT ===
+Note: 8-class test metrics are on held-out SYNTHETIC test rows (n=4,000).
+Real/hybrid hardware rows (n=254) were held out strictly for separate validation.
+
+Accuracy             : 0.9920 (99.20%)
+Macro F1             : 0.9920
+Weighted F1          : 0.9920
+Macro Precision      : 0.9921
+Macro Recall         : 0.9920
+Macro ROC-AUC        : 1.0000
+Test Log-Loss        : 0.05371
+Binary Brier         : 0.00322
+Fast-Forest Latency  : 0.4367 ms/sample (sklearn wrapper: 148.225 ms)
+
+--- 8-Class Classification Report ---
+                     precision    recall  f1-score   support
+
+        CALM_STEADY     0.9980    1.0000    0.9990       500
+ EXPRESSIVE_GESTURE     1.0000    0.9860    0.9930       500
+  ORDINARY_MOVEMENT     0.9862    1.0000    0.9930       500
+SOFT_HESITANT_VOICE     0.9980    0.9960    0.9970       500
+     ELEVATED_PULSE     0.9940    0.9940    0.9940       500
+  MICRO_TREMOR_MILD     0.9784    0.9960    0.9871       500
+RAPID_SHAKE_TENSION     0.9939    0.9700    0.9818       500
+  CRITICAL_OVERLOAD     0.9881    0.9940    0.9910       500
+
+           accuracy                         0.9920      4000
+          macro avg     0.9921    0.9920    0.9920      4000
+       weighted avg     0.9921    0.9920    0.9920      4000
+
+--- Binary Report (POSITIVE vs ALERT) ---
+              precision    recall  f1-score   support
+
+    POSITIVE     0.9990    0.9930    0.9960      1000
+       ALERT     0.9977    0.9997    0.9987      3000
+
+    accuracy                         0.9980      4000
+   macro avg     0.9983    0.9963    0.9973      4000
+weighted avg     0.9980    0.9980    0.9980      4000
+
+--- Real/Hybrid Hardware Holdout ---
+{
+  "hybrid_real_imu": {
+    "samples": 224,
+    "expected_class": "STEADY",
+    "accuracy": 1.0,
+    "predicted_distribution": {
+      "STEADY": 224
+    }
+  },
+  "hybrid_real_shake": {
+    "samples": 1,
+    "expected_class": "SHAKE_T",
+    "accuracy": 1.0,
+    "predicted_distribution": {
+      "SHAKE_T": 1
+    }
+  },
+  "hybrid_real_tremor": {
+    "samples": 9,
+    "expected_class": "TREMOR_M",
+    "accuracy": 0.7778,
+    "predicted_distribution": {
+      "TREMOR_M": 7,
+      "SHAKE_T": 2
+    }
+  },
+  "real_imu_high_bpm": {
+    "samples": 17,
+    "expected_class": "HI_PULSE",
+    "accuracy": 1.0,
+    "predicted_distribution": {
+      "HI_PULSE": 17
+    }
+  },
+  "real_imu_steady": {
+    "samples": 3,
+    "expected_class": "STEADY",
+    "accuracy": 1.0,
+    "predicted_distribution": {
+      "STEADY": 3
+    }
+  }
+}

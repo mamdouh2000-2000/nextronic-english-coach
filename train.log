@@ -1,0 +1,38 @@
+nohup: ignoring input
+Matplotlib is building the font cache; this may take a moment.
+[1/4] Loading 300k multi-state dataset...
+      Synthetic rows: 20,000 | Real/Hybrid holdout rows: 254
+[2/4] Training RandomForestClassifier (warm-start curve: 10->80 trees)...
+      Trees=10 | Train Macro-F1=0.9924 | Val Macro-F1=0.9890 | Val LogLoss=0.0529
+      Trees=20 | Train Macro-F1=0.9931 | Val Macro-F1=0.9915 | Val LogLoss=0.0548
+      Trees=40 | Train Macro-F1=0.9945 | Val Macro-F1=0.9925 | Val LogLoss=0.0535
+      Trees=60 | Train Macro-F1=0.9943 | Val Macro-F1=0.9917 | Val LogLoss=0.0535
+      Trees=80 | Train Macro-F1=0.9943 | Val Macro-F1=0.9920 | Val LogLoss=0.0537
+      [LATENCY] Compiled Fast-Forest: 0.4367 ms/sample (550 KB source) vs sklearn 148.225 ms | max_diff=3.66e-09
+[3/4] Computing metrics (8-class, binary, calibration, real-hardware validation)...
+[4/4] Generating 9 high-DPI English evaluation charts, CSV matrices & model...
+
+================ TRAINING COMPLETE ================
+Runtime             : 255.3s
+8-Class Acc         : 99.20% | Macro F1: 0.9920 | ROC-AUC: 1.0000
+Binary Acc          : 99.80% | Macro F1: 0.9973 | Brier: 0.00322
+Fast-Forest Latency : 0.4367 ms / sample (sklearn: 148.225 ms)
+Real Holdout        : {'hybrid_real_imu': {'samples': 224, 'expected_class': 'STEADY', 'accuracy': 1.0, 'predicted_distribution': {'STEADY': 224}}, 'hybrid_real_shake': {'samples': 1, 'expected_class': 'SHAKE_T', 'accuracy': 1.0, 'predicted_distribution': {'SHAKE_T': 1}}, 'hybrid_real_tremor': {'samples': 9, 'expected_class': 'TREMOR_M', 'accuracy': 0.7778, 'predicted_distribution': {'TREMOR_M': 7, 'SHAKE_T': 2}}, 'real_imu_high_bpm': {'samples': 17, 'expected_class': 'HI_PULSE', 'accuracy': 1.0, 'predicted_distribution': {'HI_PULSE': 17}}, 'real_imu_steady': {'samples': 3, 'expected_class': 'STEADY', 'accuracy': 1.0, 'predicted_distribution': {'STEADY': 3}}}
+Model saved         : /home/admin/nextronic-english-coach/models/nextronic_model.joblib (0.35 MB)
+Reports dir         : /home/admin/nextronic-english-coach/reports (14 files)
+  - 01_sensor_calibration_distributions.png
+  - 02_state_operating_ranges.png
+  - 03_confusion_matrix_multiclass.png
+  - 04_confusion_matrix_binary.png
+  - 05_per_class_precision_recall_f1.png
+  - 06_training_curves_f1_loss.png
+  - 07_roc_and_probability_calibration.png
+  - 08_feature_importance_and_correlation.png
+  - 09_real_hardware_validation.png
+  - classification_report.csv
+  - classification_report.txt
+  - confusion_matrix_8class.csv
+  - confusion_matrix_binary.csv
+  - metrics_summary.json
+===================================================
+
