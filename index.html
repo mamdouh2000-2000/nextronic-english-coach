@@ -1187,7 +1187,7 @@
 
   const zoomImg = (u, t) => { document.getElementById("lightboxImg").src = u; document.getElementById("lightboxCap").textContent = t; document.getElementById("lightbox").classList.add("show"); };
   const postJSON = (p, b) => fetch(apiBase() + p, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) }).then(r => r.json());
-  const sendCmd = (action, extra = {}) => (ws && ws.readyState === WebSocket.OPEN) ? ws.send(JSON.stringify({ action, ...extra })) : postJSON("/api/command", { action, ...extra }).then(r => { if (window._cloudPollOnce) setTimeout(window._cloudPollOnce, 120); return r; });
+  const sendCmd = (action, extra = {}) => (ws && ws.readyState === WebSocket.OPEN) ? ws.send(JSON.stringify({ action, ...extra })) : postJSON("/api/command", { action, ...extra });
   const downloadExcel = () => { window.location.href = apiBase() + "/api/export/excel"; showToast("Downloading Excel workbook..."); };
 
   function switchMode(mode) {
@@ -1225,22 +1225,20 @@
   function connectWS() {
     clearTimeout(retryTimer);
     if (ws) { try { ws.close(); } catch (e) {} }
+    if (window.location.hostname.endsWith("github.io")) return;
     if (window.location.protocol === "https:") {
       setPill("wsPill", "ok", "Cloud Live (HTTPS)");
       if (!window._cloudPollTimer) {
         window._cloudPollOnce = () => fetch(apiBase() + "/api/state", { cache: "no-store" }).then(r => r.json()).then(p => {
           if (!p) return;
           if (!window._didCloudInit && typeof applyInit === "function") { window._didCloudInit = true; applyInit(p); return; }
-          if (p.aac && typeof renderAAC === "function") renderAAC(p.aac);
           if (p.sensors && typeof updateSensorsUI === "function") updateSensorsUI(p.sensors);
           if (p.telemetry && typeof updateTelemetry === "function") updateTelemetry(p.telemetry);
           if (p.voice && typeof updateVoiceUI === "function") updateVoiceUI(p.voice);
-          if (p.lcd && typeof updateLcdUI === "function") updateLcdUI(p.lcd);
           if (p.history && typeof applyHistory === "function") applyHistory(p.history);
           if (p.memory && typeof applyMemory === "function") applyMemory(p.memory);
-          if (p.data && typeof applyDashData === "function") applyDashData(p.data);
         }).catch(() => {});
-        window._cloudPollTimer = setInterval(window._cloudPollOnce, 750);
+        window._cloudPollTimer = setInterval(window._cloudPollOnce, 800);
       }
       return;
     }
@@ -1364,45 +1362,72 @@
 <script>
 (function(){
   if (!window.location.hostname.endsWith("github.io")) return;
-  async function loadStaticReports() {
+  window._piCloudUrl = "";
+  window.apiBase = () => window._piCloudUrl;
+
+  function fixReportLinks() {
+    document.querySelectorAll("img[src]").forEach(el => {
+      const s = el.getAttribute("src") || "";
+      if (s.startsWith("/reports/")) el.setAttribute("src", "." + s);
+    });
+    document.querySelectorAll("a[href]").forEach(el => {
+      const s = el.getAttribute("href") || "";
+      if (s.startsWith("/reports/")) el.setAttribute("href", "." + s);
+    });
+  }
+
+  async function loadSavedSnapshot() {
     try {
-      const r = await fetch("./snapshot.json?t=" + Date.now(), {cache:"no-store"});
+      const r = await fetch("./snapshot.json?t=" + Date.now(), { cache: "no-store" });
       if (!r.ok) return;
       const snap = await r.json();
-      const files = Array.isArray(snap.reports) ? snap.reports : [];
-      const pngs = files.filter(f => /\.(png|jpg|jpeg|svg)$/i.test(f));
-
-      // لو في حاوية معرض الصور فاضية، اعرض صور الـ reports مباشرة
-      const gallery = [...document.querySelectorAll("div, section")].find(el =>
-        (el.textContent || "").includes("No PNG graphs yet")
-      );
-      if (gallery && pngs.length) {
-        const wrap = document.createElement("div");
-        wrap.style.cssText = "display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-top:12px;";
-        pngs.forEach(p => {
-          const card = document.createElement("div");
-          card.style.cssText = "background:#0f172a;border:1px solid #1e293b;border-radius:10px;padding:8px;";
-          const img = document.createElement("img");
-          img.src = "./" + p.replace(/^\.?\//, "");
-          img.style.cssText = "width:100%;border-radius:6px;display:block;";
-          const cap = document.createElement("div");
-          cap.textContent = p.split("/").pop();
-          cap.style.cssText = "font-size:12px;color:#94a3b8;margin-top:6px;word-break:break-all;";
-          card.append(img, cap);
-          wrap.append(card);
-        });
-        gallery.innerHTML = "";
-        gallery.append(wrap);
+      if (snap.state && typeof applyInit === "function") {
+        applyInit(snap.state);
+        window._ghSnapLoaded = true;
       }
-
-      // تعبئة metrics لو موجودة في snapshot.json
-      const m = snap.metrics || (snap.state && snap.state.metrics) || null;
-      if (m && typeof applyDashData === "function") {
-        try { applyDashData(m); } catch(e){}
+      if (snap.memory && typeof applyMemory === "function") {
+        applyMemory(snap.memory);
       }
-    } catch(e){}
+      setTimeout(fixReportLinks, 100);
+    } catch (e) {}
   }
-  window.addEventListener("load", () => { setTimeout(loadStaticReports, 400); setTimeout(loadStaticReports, 1800); });
+
+  async function checkPiLive() {
+    try {
+      const r = await fetch("./tunnel.json?t=" + Date.now(), { cache: "no-store" });
+      if (!r.ok) throw new Error("no tunnel");
+      const j = await r.json();
+      if (!j.url) throw new Error("empty url");
+      const base = j.url.replace(/\/$/, "");
+      const st = await fetch(base + "/api/state", { cache: "no-store" });
+      if (!st.ok) throw new Error("pi offline");
+      const p = await st.json();
+      window._piCloudUrl = base;
+      if (typeof setPill === "function") setPill("wsPill", "ok", "Raspberry Pi Online (Cloud)");
+      if (!window._ghLiveInit && typeof applyInit === "function") {
+        window._ghLiveInit = true;
+        applyInit(p);
+      } else {
+        if (p.sensors && typeof updateSensorsUI === "function") updateSensorsUI(p.sensors);
+        if (p.telemetry && typeof updateTelemetry === "function") updateTelemetry(p.telemetry);
+        if (p.voice && typeof updateVoiceUI === "function") updateVoiceUI(p.voice);
+        if (p.history && typeof applyHistory === "function") applyHistory(p.history);
+        if (p.memory && typeof applyMemory === "function") applyMemory(p.memory);
+      }
+      fixReportLinks();
+    } catch (e) {
+      window._piCloudUrl = "";
+      if (typeof setPill === "function") setPill("wsPill", "danger", "Raspberry Pi Offline — Viewing Saved Results");
+    }
+  }
+
+  window.addEventListener("load", async () => {
+    if (typeof setPill === "function") setPill("wsPill", "danger", "Raspberry Pi Offline — Viewing Saved Results");
+    await loadSavedSnapshot();
+    checkPiLive();
+    setInterval(checkPiLive, 2500);
+    setInterval(fixReportLinks, 1000);
+  });
 })();
 </script>
 
