@@ -1366,6 +1366,36 @@
   if (!window.location.hostname.endsWith("github.io")) return;
   window._piCloudUrl = "";
   window.apiBase = () => window._piCloudUrl;
+
+  // تحويل مسار أي صورة في reports/ لتُقرأ مباشرة من GitHub Pages بسرعة وبدون الحاجة للراسبيري
+  function fixReportImages() {
+    document.querySelectorAll("img").forEach(img => {
+      const s = img.getAttribute("src") || "";
+      const idx = s.indexOf("/reports/");
+      if (idx !== -1 && !s.startsWith("./reports/")) {
+        img.src = "." + s.slice(idx);
+      }
+    });
+  }
+  setInterval(fixReportImages, 1500);
+
+  // تحميل الـ Snapshot (الـ Memories والنتائج) فور فتح الصفحة حتى لو الراسبيري مقفولة
+  async function loadOfflineSnapshot() {
+    try {
+      const r = await fetch("./snapshot.json?t=" + Date.now(), { cache: "no-store" });
+      if (!r.ok) return;
+      const snap = await r.json();
+      if (snap.state && !window._ghInitDone && typeof applyInit === "function") {
+        window._ghInitDone = true;
+        applyInit(snap.state);
+      }
+      if (snap.memory && typeof applyMemory === "function") {
+        applyMemory(snap.memory);
+      }
+      setTimeout(fixReportImages, 300);
+    } catch (e) {}
+  }
+
   async function syncFromGithub() {
     try {
       const r = await fetch("./tunnel.json?t=" + Date.now(), { cache: "no-store" });
@@ -1377,7 +1407,7 @@
       if (!st.ok) throw new Error("pi offline");
       const p = await st.json();
       if (typeof setPill === "function") setPill("wsPill", "ok", "Raspberry Pi Online (Cloud)");
-      if (!window._ghInitDone && typeof applyInit === "function") { window._ghInitDone = true; applyInit(p); }
+      if (!window._ghLiveInit && typeof applyInit === "function") { window._ghLiveInit = true; applyInit(p); }
       else {
         if (p.aac && typeof renderAAC === "function") renderAAC(p.aac);
         if (p.sensors && typeof updateSensorsUI === "function") updateSensorsUI(p.sensors);
@@ -1388,12 +1418,17 @@
         if (p.memory && typeof applyMemory === "function") applyMemory(p.memory);
         if (p.data && typeof applyDashData === "function") applyDashData(p.data);
       }
+      fixReportImages();
     } catch (e) {
-      if (typeof setPill === "function") setPill("wsPill", "danger", "Raspberry Pi Offline — Waiting...");
+      if (typeof setPill === "function") setPill("wsPill", "danger", "Raspberry Pi Offline — Viewing Saved Results");
     }
   }
-  setInterval(syncFromGithub, 2000);
-  window.addEventListener("load", syncFromGithub);
+
+  window.addEventListener("load", () => {
+    loadOfflineSnapshot();
+    syncFromGithub();
+    setInterval(syncFromGithub, 2500);
+  });
 })();
 </script>
 
